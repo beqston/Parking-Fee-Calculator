@@ -98,7 +98,7 @@ else
 
 int chargerHours = 0;
 int parkingDuration = 780;
-double totalCost = 0;
+decimal totalCost = 0m;
 
 
 if(parkingDuration < 1 || parkingDuration > 1440)
@@ -123,12 +123,13 @@ if(parkingDuration > freeTime)
         double isNotWhole = parkingDuration % 60;
         chargerHours =isNotWhole > 0? (parkingDuration / 60) + 1:parkingDuration / 60;
     }
-    totalCost = price * chargerHours;
+
+    totalCost = (decimal)price * chargerHours;
     Console.WriteLine($"Base Price: {totalCost} ₾");
 
     if(parkingDuration > 720)
     {
-        totalCost = (double)totalCost + 3;
+        totalCost = totalCost + 3;
     }
 
     if(totalCost > 20)
@@ -136,7 +137,6 @@ if(parkingDuration > freeTime)
         totalCost = 20;
     }
 }
-
 
 // 5. ფასდაკლებები და დამატებითი პირობები — if / else, &&, ||, is
 if(regularCustomer == 1)
@@ -157,11 +157,11 @@ if(discount > 70)
 {
     discount = 70;
 }
+
 if(discount > 0)
 {
-    totalCost = (double)(totalCost -(totalCost * discount/100));
+    totalCost = (totalCost -(totalCost * discount/100));
 }
-
 
 // 6. შედეგის დაბეჭდვა — String Interpolation
 Console.WriteLine($"Charged Hours: {chargerHours}");
