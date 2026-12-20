@@ -1,7 +1,7 @@
 // Run with: dotnet run ParkingFeeCalculator.cs
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-// 1. Constants
+// Constants
 const int FreeMinutes = 15;
 const int NightFeeThresholdMinutes = 720;
 const int MinutesPerHour = 60;
@@ -13,7 +13,7 @@ const int RegularCustomerDiscount = 10;
 const int ElectricVehicleDiscount = 15;
 const int MaxDiscount = 70;
 
-// 2. Input + validation (re-asks until the value is valid)
+// Input + validation (re-asks until the value is valid)
 int ReadInt(string prompt, int min, int max)
 {
     while (true)
@@ -42,7 +42,7 @@ int regularCustomer  = ReadInt("Regular customer (1-Yes, 0-No): ", 0, 1);
 int electricVehicle  = ReadInt("Electric vehicle (1-Yes, 0-No): ", 0, 1);
 int parkingDuration  = ReadInt($"Parking duration in minutes (1-{MaxParkingMinutes}): ", 1, MaxParkingMinutes);
 
-// 3. Vehicle name and hourly rate (switch expression)
+//  Vehicle name and hourly rate (switch expression)
 (string vehicleName, decimal hourlyRate) = vehicleType switch
 {
     1 => ("Car", 2.00m),
@@ -70,7 +70,7 @@ if (isWeekend)
     hourlyRate *= WeekendMultiplier;
 }
 
-// 4. Charged hours (every started hour counts) and base cost
+// Charged hours (every started hour counts) and base cost
 int chargedHours = 0;
 decimal totalCost = 0m;
 bool nightFeeApplied = false;
@@ -94,7 +94,7 @@ if (parkingDuration > FreeMinutes)
     }
 }
 
-// 5. Discounts
+// Discounts
 int discount = 0;
 
 if (regularCustomer == 1)
@@ -111,7 +111,7 @@ if (electricVehicle == 1 && vehicleType is 1 or 2)
 discount = Math.Min(discount, MaxDiscount);
 totalCost -= totalCost * discount / 100;
 
-// 6. Output
+// Output
 Console.WriteLine();
 Console.WriteLine($"Vehicle: {vehicleName}");
 Console.WriteLine($"Day Type: {(isWeekend ? "Weekend" : "Weekday")} ({dayName})");
